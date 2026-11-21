@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sílabas con M</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: una sola columna tipo cuaderno. Arriba el avance del día, al centro el dibujo, abajo el cuaderno para escribir. La sílaba solo aparece después de que la niña escribe. */
+:root {
+  --bg: #EEF3FB;
+  --surface: #FFFFFF;
+  --ink: #16233B;
+  --muted: #5A6A86;
+  --line: #C9D5EA;
+  --primary: #2D6BFF;
+  --on-primary: #FFFFFF;
+  --hi: #FFD23F;
+  --on-hi: #16233B;
+  --ok: #14935F;
+  --ok-bg: #DDF4E8;
+  --warn-bg: #FFF1CC;
+  --pen: #2D6BFF;
+  --guide: #D5E0F5;
+  --paper: #FFFFFF;
+  --paper-line: #B9CBEC;
+  --f-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1526; --surface: #17213A; --ink: #EAF0FF; --muted: #9FB0D1; --line: #2A3860;
+    --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --ok-bg: #12382B; --warn-bg: #3A3216;
+    --pen: #8FB2FF; --guide: #33456F; --paper: #121C33; --paper-line: #2E3E69;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1526; --surface: #17213A; --ink: #EAF0FF; --muted: #9FB0D1; --line: #2A3860;
+  --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --ok-bg: #12382B; --warn-bg: #3A3216;
+  --pen: #8FB2FF; --guide: #33456F; --paper: #121C33; --paper-line: #2E3E69;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.4;
+  padding-block: 14px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+.app { max-width: 520px; margin: 0 auto; display: grid; gap: 12px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.top > div { min-width: 0; }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 26px; line-height: 1.1; }
+.hello { margin: 2px 0 0; color: var(--muted); font-weight: 600; font-size: 14px; }
+.count { font-family: var(--f-display); font-weight: 600; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.ticks { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.tick { height: 10px; border-radius: 5px; background: var(--line); }
+.tick.done { background: var(--ok); }
+.tick.now { background: var(--primary); }
+
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; }
+
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; }
+.pic {
+  width: clamp(104px, 30vw, 136px); aspect-ratio: 1; display: grid; place-items: center;
+  font-size: clamp(68px, 20vw, 96px); line-height: 1; border-radius: 16px; background: var(--bg);
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+.say { display: grid; gap: 10px; min-width: 0; }
+.word {
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 8vw, 40px); line-height: 1.1;
+  letter-spacing: .05em; overflow-wrap: anywhere; min-height: 1.1em;
+}
+.word .hl { background: var(--hi); color: var(--on-hi); border-radius: 8px; padding: 0 .12em; margin-right: .02em; }
+.word .rest { color: var(--muted); }
+.word .wait { font-family: var(--f-body); font-weight: 800; font-size: 18px; letter-spacing: 0; color: var(--ink); }
+.hear {
+  display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 48px;
+  padding: 8px 16px; border-radius: 999px; border: 2px solid var(--primary); background: transparent;
+  color: var(--primary); font-weight: 800; font-size: 16px; cursor: pointer;
+}
+.hear svg { width: 22px; height: 22px; flex: none; }
+
+.prompt { margin: 0; font-weight: 800; font-size: 18px; text-align: center; min-height: 2.6em; display: grid; place-items: center; }
+.prompt .hl { background: var(--hi); color: var(--on-hi); border-radius: 6px; padding: 0 .3em; }
+
+.board { position: relative; aspect-ratio: 3 / 2; width: 100%; overflow: hidden; background: var(--paper); }
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#ink { touch-action: none; cursor: crosshair; }
+
+.msg { min-height: 44px; margin: 0; padding: 10px 14px; border-radius: 14px; font-weight: 800; text-align: center; display: grid; place-items: center; }
+.msg:empty { display: none; }
+.msg.ok { background: var(--ok-bg); color: var(--ok); font-size: 20px; font-family: var(--f-display); }
+.msg.help { background: var(--warn-bg); color: var(--ink); }
+
+.actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.btn {
+  min-height: 58px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface);
+  font-family: var(--f-display); font-weight: 600; font-size: 20px; cursor: pointer;
+}
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.btn.good { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.wide { grid-column: 1 / -1; }
+.btn:active { transform: translateY(1px); }
+.btn[hidden] { display: none; }
+
+.end { text-align: center; padding: 28px 18px; display: grid; gap: 14px; justify-items: center; }
+.end h2 { margin: 0; font-family: var(--f-display); font-size: 30px; line-height: 1.1; }
+.end p { margin: 0; color: var(--muted); font-weight: 700; }
+.stars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; width: 100%; max-width: 360px; }
+.stars svg { width: 100%; height: auto; fill: var(--hi); }
+.end .btn { width: 100%; max-width: 360px; }
+
+details { color: var(--muted); font-size: 14px; }
+summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
+details p { margin: 6px 0 0; }
+
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .msg.ok, .pic.pop { animation: pop .35s ease-out; }
+}
+</style>
+
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div>
+      <h1>Sílabas con M</h1>
+      <p class="hello"><span id="date"></span></p>
+    </div>
+    <div class="count" id="counter" aria-live="polite">1 de 20</div>
+  </header>
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+
+  <section id="play" class="app">
+    <div class="card hero">
+      <div class="pic" id="pic" role="img" aria-label="dibujo"></div>
+      <div class="say">
+        <div class="word" id="word"></div>
+        <button class="hear" id="hear" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <span>Escuchar el nombre</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="prompt" id="prompt"></p>
+
+    <div class="card board" id="board">
+      <canvas id="guide"></canvas>
+      <canvas id="ink"></canvas>
+    </div>
+
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+    <div class="actions">
+      <button class="btn" id="clear" type="button">Borrar</button>
+      <button class="btn primary" id="done" type="button">Listo</button>
+      <button class="btn" id="redo" type="button" hidden>Escribir otra vez</button>
+      <button class="btn good" id="same" type="button" hidden>Está igual</button>
+      <button class="btn good wide" id="next" type="button" hidden>Siguiente</button>
+    </div>
+  </section>
+
+  <section id="end" class="card end" hidden>
+    <h2>¡Terminaste los 20 de hoy!</h2>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <p>Mañana habrá ejercicios nuevos.</p>
+    <button class="btn" id="again" type="button">Practicar otra vez hoy</button>
+  </section>
+
+  <details>
+    <summary>Para el adulto</summary>
+    <p>Cada ejercicio busca que la niña reconozca sola con qué sílaba comienza el dibujo. Mira el dibujo, dice su nombre y decide por su cuenta. La pantalla no se lo indica y no hay opciones para elegir: la respuesta es lo que ella escribe con el dedo.</p>
+    <p>Al tocar Listo aparece la palabra con la sílaba resaltada y un modelo gris detrás de su escritura. Ella, con ayuda de un adulto si hace falta, compara y toca "Está igual". Si no se parece, toca "Escribir otra vez" y practica pasando el dedo por la letra gris.</p>
+    <p>Cada día cambian los dibujos y el orden. El botón con el parlante dice solo el nombre del dibujo, para confirmar que reconoció el objeto.</p>
+  </details>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var POOL = {
+    MA: [['manzana','🍎'],['mano','✋'],['mariposa','🦋'],['maleta','🧳'],['martillo','🔨'],['mapa','🗺️'],['mamá','👩']],
+    ME: [['melón','🍈'],['medias','🧦'],['metro','🚇'],['médico','🧑‍⚕️'],['mecánico','🧑‍🔧']],
+    MI: [['micro','🚌'],['miel','🍯'],['micrófono','🎤'],['microscopio','🔬']],
+    MO: [['moto','🏍️'],['mono','🐒'],['mochila','🎒'],['montaña','⛰️'],['moño','🎀']],
+    MU: [['mundo','🌍'],['murciélago','🦇'],['música','🎵'],['muñeco de nieve','⛄']]
+  };
+  var SYLS = ['MA', 'ME', 'MI', 'MO', 'MU'];
+  var TOTAL = 20;
+  var PRAISE = ['¡Muy bien!', '¡Lo lograste!', '¡Excelente!', '¡Qué bien escribes!', '¡Genial!'];
+  var KEY = 'silabas-m-v1';
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- plan del día ---------- */
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    var a = seed;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rand) {
+    var a = arr.slice();
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(rand() * (k + 1));
+      var t = a[k]; a[k] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildPlan(dateStr) {
+    var rand = rng(hashStr(dateStr));
+    var picks = {};
+    SYLS.forEach(function (s) { picks[s] = shuffle(POOL[s], rand).slice(0, 4); });
+    var plan = [], last = null;
+    for (var r = 0; r < 4; r++) {
+      var round = shuffle(SYLS, rand);
+      if (round[0] === last) { var t = round[0]; round[0] = round[1]; round[1] = t; }
+      last = round[round.length - 1];
+      round.forEach(function (s) { plan.push({ syl: s, w: picks[s][r][0], pic: picks[s][r][1] }); });
+    }
+    return plan;
+  }
+
+  /* ---------- estado ---------- */
+  // mode: 'write' (escribe sola), 'compare' (compara con el modelo), 'trace' (repasa la letra gris), 'done'
+  var date = todayStr();
+  var plan = buildPlan(date);
+  var n = 0;
+  var i = 0;
+  var mode = 'write';
+  var strokes = [];
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.date === date && typeof saved.n === 'number') { n = Math.max(0, Math.min(TOTAL, saved.n)); }
+  } catch (e) {}
+  i = Math.min(n, TOTAL);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ date: date, n: n })); } catch (e) {} }
+
+  /* ---------- voz y sonido ---------- */
+  var voice = null;
+  function pickVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices();
+      var prefs = ['es-CL', 'es-MX', 'es-US', 'es-419', 'es-AR', 'es-CO', 'es-ES'];
+      for (var p = 0; p < prefs.length; p++) {
+        for (var k = 0; k < vs.length; k++) {
+          if (vs[k].lang.replace('_', '-') === prefs[p]) { voice = vs[k]; return; }
+        }
+      }
+      for (var m = 0; m < vs.length; m++) { if (vs[m].lang.toLowerCase().indexOf('es') === 0) { voice = vs[m]; return; } }
+    } catch (e) {}
+  }
+  try {
+    pickVoice();
+    if (window.speechSynthesis) { window.speechSynthesis.onvoiceschanged = pickVoice; }
+  } catch (e) {}
+  function say(parts) {
+    try {
+      var ss = window.speechSynthesis;
+      if (!ss) return;
+      ss.cancel();
+      parts.forEach(function (p) {
+        var u = new SpeechSynthesisUtterance(p.t);
+        u.lang = voice ? voice.lang : 'es-CL';
+        if (voice) u.voice = voice;
+        u.rate = p.r || 0.8;
+        u.pitch = 1.1;
+        ss.speak(u);
+      });
+    } catch (e) {}
+  }
+  var actx = null;
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      var t = actx.currentTime;
+      [523.25, 659.25, 783.99].forEach(function (f, k) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + k * 0.11);
+        g.gain.exponentialRampToValueAtTime(0.15, t + k * 0.11 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + k * 0.11 + 0.32);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t + k * 0.11); o.stop(t + k * 0.11 + 0.34);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- cuaderno (canvas) ---------- */
+  var board = $('board'), gC = $('guide'), iC = $('ink');
+  var W = 0, H = 0, dpr = 1, fs = 100, baseY = 0;
+  var drawing = false, cur = null;
+
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function fontStr() { return '900 ' + fs + 'px Nunito, "Arial Rounded MT Bold", Arial, sans-serif'; }
+  function curSyl() { return plan[Math.min(i, TOTAL - 1)].syl; }
+  function brush() { return Math.max(10, Math.min(22, fs * 0.11)); }
+
+  function layout() {
+    // El tamaño de las letras es el mismo para todas las sílabas, así el renglón no da pistas.
+    fs = Math.min(W * 0.78 / 1.7, H * 0.62);
+    baseY = H / 2 + fs * 0.35;
+  }
+
+  function size() {
+    var r = board.getBoundingClientRect();
+    if (!r.width) return;
+    W = Math.round(r.width); H = Math.round(r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    [gC, iC].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    layout(); drawGuide(); redrawInk();
+  }
+
+  function drawGuide() {
+    var x = gC.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, W, H);
+    x.lineCap = 'round';
+    var top = baseY - fs * 0.72, mid = baseY - fs * 0.36;
+    x.strokeStyle = css('--paper-line');
+    x.lineWidth = 2;
+    x.setLineDash([]);
+    x.beginPath(); x.moveTo(12, top); x.lineTo(W - 12, top); x.moveTo(12, baseY); x.lineTo(W - 12, baseY); x.stroke();
+    x.setLineDash([6, 8]);
+    x.beginPath(); x.moveTo(12, mid); x.lineTo(W - 12, mid); x.stroke();
+    x.setLineDash([]);
+    if (mode !== 'write') {
+      x.font = fontStr(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+      x.fillStyle = css('--guide');
+      x.fillText(curSyl(), W / 2, baseY);
+    }
+  }
+
+  function toPx(p) { return [p[0] * W, p[1] * H]; }
+  function inkCtx() {
+    var x = iC.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.strokeStyle = css('--pen'); x.fillStyle = css('--pen');
+    x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = brush();
+    return x;
+  }
+  function redrawInk() {
+    var x = inkCtx();
+    x.clearRect(0, 0, W, H);
+    strokes.forEach(function (s) {
+      var a = toPx(s[0]);
+      x.beginPath(); x.arc(a[0], a[1], brush() / 2, 0, 6.2832); x.fill();
+      if (s.length > 1) {
+        x.beginPath(); x.moveTo(a[0], a[1]);
+        for (var k = 1; k < s.length; k++) { var b = toPx(s[k]); x.lineTo(b[0], b[1]); }
+        x.stroke();
+      }
+    });
+  }
+
+  function pt(e) {
+    var r = iC.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  }
+  function canWrite() { return mode === 'write' || mode === 'trace'; }
+
+  iC.addEventListener('pointerdown', function (e) {
+    if (!canWrite()) return;
+    e.preventDefault();
+    try { iC.setPointerCapture(e.pointerId); } catch (er) {}
+    drawing = true;
+    var p = pt(e);
+    cur = [p]; strokes.push(cur);
+    var x = inkCtx(), a = toPx(p);
+    x.beginPath(); x.arc(a[0], a[1], brush() / 2, 0, 6.2832); x.fill();
+  });
+  iC.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    e.preventDefault();
+    var p = pt(e), q = cur[cur.length - 1];
+    var x = inkCtx(), a = toPx(q), b = toPx(p);
+    x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    cur.push(p);
+  });
+  function endStroke() {
+    if (!drawing) return;
+    drawing = false; cur = null;
+    if (mode === 'trace' && evaluateTrace().pass) success();
+  }
+  iC.addEventListener('pointerup', endStroke);
+  iC.addEventListener('pointercancel', endStroke);
+
+  /* ---------- revisión de la escritura ---------- */
+  function maskData(loose) {
+    var c = document.createElement('canvas');
+    c.width = gC.width; c.height = gC.height;
+    var x = c.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.font = fontStr(); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#000'; x.strokeStyle = '#000'; x.lineJoin = 'round';
+    if (loose) { x.lineWidth = Math.max(14, fs * 0.12); x.strokeText(curSyl(), W / 2, baseY); }
+    x.fillText(curSyl(), W / 2, baseY);
+    return x.getImageData(0, 0, c.width, c.height).data;
+  }
+  function evaluateTrace() {
+    var k = iC.getContext('2d').getImageData(0, 0, iC.width, iC.height).data;
+    var tight = maskData(false), loose = maskData(true);
+    var w = iC.width, h = iC.height, mc = 0, cov = 0, ic = 0, out = 0, y, x, p;
+    for (y = 0; y < h; y += 3) {
+      for (x = 0; x < w; x += 3) {
+        p = (y * w + x) * 4 + 3;
+        var t = tight[p] > 100, ink = k[p] > 100;
+        if (t) { mc++; if (ink) cov++; }
+        if (ink) { ic++; if (loose[p] <= 100) out++; }
+      }
+    }
+    var coverage = mc ? cov / mc : 0, spill = ic ? out / ic : 1;
+    return { pass: ic > 0 && coverage >= 0.4 && spill <= 0.4, coverage: coverage, spill: spill };
+  }
+  function evaluateWritten() {
+    var minX = 1, minY = 1, maxX = 0, maxY = 0, any = false;
+    strokes.forEach(function (s) {
+      s.forEach(function (p) {
+        any = true;
+        if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+        if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+      });
+    });
+    return any && strokes.length >= 2 && (maxX - minX) >= 0.28 && (maxY - minY) >= 0.2;
+  }
+
+  /* ---------- pantalla ---------- */
+  function buildStatic() {
+    var t = $('ticks'); t.innerHTML = '';
+    for (var k = 0; k < TOTAL; k++) { var s = document.createElement('span'); s.className = 'tick'; t.appendChild(s); }
+    var st = $('stars'); st.innerHTML = '';
+    for (var q = 0; q < TOTAL; q++) {
+      st.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>');
+    }
+    try {
+      $('date').textContent = new Date().toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short' });
+    } catch (e) { $('date').textContent = date; }
+  }
+
+  function setMsg(text, kind) {
+    var m = $('msg');
+    m.textContent = text || '';
+    m.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+  function show(id, on) { $(id).hidden = !on; }
+
+  function render() {
+    var over = n >= TOTAL && i >= TOTAL;
+    $('play').hidden = over;
+    $('end').hidden = !over;
+    var ticks = $('ticks').children;
+    for (var k = 0; k < TOTAL; k++) {
+      ticks[k].className = 'tick' + (k < n ? ' done' : (k === i && !over ? ' now' : ''));
+    }
+    if (over) { $('counter').textContent = '20 de 20'; return; }
+
+    var ex = plan[i];
+    $('counter').textContent = (i + 1) + ' de ' + TOTAL;
+    var pic = $('pic');
+    pic.textContent = ex.pic;
+    pic.setAttribute('aria-label', mode === 'write' ? 'dibujo' : ex.w);
+    pic.classList.remove('pop');
+
+    var word = $('word');
+    if (mode === 'write') {
+      word.innerHTML = '<span class="wait">Di en voz alta lo que ves</span>';
+    } else {
+      var up = ex.w.toUpperCase();
+      word.innerHTML = '<span class="hl">' + up.slice(0, 2) + '</span><span class="rest">' + up.slice(2) + '</span>';
+    }
+
+    var pr = $('prompt');
+    if (mode === 'write') {
+      pr.textContent = '¿Con qué sílaba comienza? Escríbela con el dedo en el cuaderno.';
+    } else if (mode === 'compare') {
+      pr.innerHTML = 'Comienza con <span class="hl">' + ex.syl + '</span>. Mira la letra gris y compárala con la tuya.';
+    } else if (mode === 'trace') {
+      pr.innerHTML = 'Pasa el dedo por la letra gris para escribir <span class="hl">' + ex.syl + '</span>.';
+    } else {
+      pr.innerHTML = 'Comienza con <span class="hl">' + ex.syl + '</span>.';
+    }
+
+    var writing = mode === 'write' || mode === 'trace';
+    show('clear', writing);
+    show('done', writing);
+    show('redo', mode === 'compare');
+    show('same', mode === 'compare');
+    show('next', mode === 'done');
+    $('next').textContent = (i === TOTAL - 1) ? 'Terminar' : 'Siguiente';
+    layout(); drawGuide(); redrawInk();
+  }
+
+  function speakName() {
+    say([{ t: plan[i].w, r: 0.75 }]);
+  }
+  function speakAll() {
+    var ex = plan[i];
+    say([{ t: ex.w, r: 0.75 }, { t: 'comienza con', r: 0.8 }, { t: ex.syl.toLowerCase(), r: 0.6 }]);
+  }
+
+  function success() {
+    if (mode === 'done') return;
+    mode = 'done';
+    drawing = false;
+    n = Math.max(n, i + 1);
+    save();
+    setMsg(PRAISE[i % PRAISE.length], 'ok');
+    chime();
+    render();
+    speakAll();
+    var pic = $('pic'); void pic.offsetWidth; pic.classList.add('pop');
+  }
+
+  function goNext() {
+    i += 1;
+    mode = 'write'; strokes = []; drawing = false;
+    setMsg('');
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- botones ---------- */
+  $('hear').addEventListener('click', function () {
+    if (mode === 'write') { speakName(); } else { speakAll(); }
+  });
+  $('clear').addEventListener('click', function () {
+    strokes = []; setMsg(''); redrawInk();
+  });
+  $('done').addEventListener('click', function () {
+    if (mode === 'trace') {
+      if (!strokes.length) { setMsg('Pasa el dedo por la letra gris.', 'help'); return; }
+      var r = evaluateTrace();
+      if (r.pass) { success(); return; }
+      if (r.spill > 0.4) { setMsg('Quédate sobre la letra gris. Toca Borrar y prueba otra vez.', 'help'); }
+      else { setMsg('Casi. Pasa el dedo por toda la letra.', 'help'); }
+      return;
+    }
+    if (!evaluateWritten()) {
+      setMsg('Escribe la sílaba con el dedo. Son dos letras.', 'help');
+      return;
+    }
+    mode = 'compare';
+    setMsg('');
+    render();
+    speakAll();
+  });
+  $('same').addEventListener('click', success);
+  $('redo').addEventListener('click', function () {
+    mode = 'trace'; strokes = []; setMsg('');
+    render();
+  });
+  $('next').addEventListener('click', goNext);
+  $('again').addEventListener('click', function () {
+    n = 0; i = 0; save();
+    mode = 'write'; strokes = [];
+    setMsg(''); render(); size();
+  });
+
+  /* ---------- arranque ---------- */
+  buildStatic();
+  render();
+  size();
+  if (window.ResizeObserver) { new ResizeObserver(function () { size(); }).observe(board); }
+  else { window.addEventListener('resize', size); }
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('900 100px Nunito', 'MAEIOU').then(function () { size(); }, function () {});
+  }
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { drawGuide(); redrawInk(); });
+    new MutationObserver(function () { drawGuide(); redrawInk(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
