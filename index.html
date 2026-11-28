@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sílabas con M</title>
+<title>Práctica de sílabas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-/* Layout: una sola columna tipo cuaderno. Arriba el avance del día, al centro el dibujo, abajo el cuaderno para escribir. La sílaba solo aparece después de que la niña escribe. */
+/* Layout: una sola columna tipo cuaderno. Arriba el avance del día, al centro el dibujo, abajo el cuaderno (o seis sílabas para elegir). La sílaba solo aparece después de que la niña responde. */
+[hidden] { display: none !important; }
 :root {
+  color-scheme: light;
   --bg: #EEF3FB;
   --surface: #FFFFFF;
   --ink: #16233B;
@@ -21,6 +23,7 @@
   --hi: #FFD23F;
   --on-hi: #16233B;
   --ok: #14935F;
+  --on-ok: #FFFFFF;
   --ok-bg: #DDF4E8;
   --warn-bg: #FFF1CC;
   --pen: #2D6BFF;
@@ -33,14 +36,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E1526; --surface: #17213A; --ink: #EAF0FF; --muted: #9FB0D1; --line: #2A3860;
-    --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --ok-bg: #12382B; --warn-bg: #3A3216;
+    --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --on-ok: #0E1526; --ok-bg: #12382B; --warn-bg: #3A3216;
     --pen: #8FB2FF; --guide: #33456F; --paper: #121C33; --paper-line: #2E3E69;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E1526; --surface: #17213A; --ink: #EAF0FF; --muted: #9FB0D1; --line: #2A3860;
-  --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --ok-bg: #12382B; --warn-bg: #3A3216;
+  --primary: #6C97FF; --on-primary: #0E1526; --ok: #3FD08F; --on-ok: #0E1526; --ok-bg: #12382B; --warn-bg: #3A3216;
   --pen: #8FB2FF; --guide: #33456F; --paper: #121C33; --paper-line: #2E3E69;
   color-scheme: dark;
 }
@@ -103,6 +106,17 @@ h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 26px
 .board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #ink { touch-action: none; cursor: crosshair; }
 
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.opt {
+  min-height: 88px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 10vw, 44px); letter-spacing: .04em;
+  cursor: pointer; padding: 0;
+}
+.opt:active { transform: translateY(1px); }
+.opt.miss, .opt.dim { opacity: .3; cursor: default; }
+.opt.ok { background: var(--ok); border-color: var(--ok); color: var(--on-ok); opacity: 1; }
+.opt.hint { border-color: var(--hi); box-shadow: 0 0 0 4px var(--hi); }
+
 .msg { min-height: 44px; margin: 0; padding: 10px 14px; border-radius: 14px; font-weight: 800; text-align: center; display: grid; place-items: center; }
 .msg:empty { display: none; }
 .msg.ok { background: var(--ok-bg); color: var(--ok); font-size: 20px; font-family: var(--f-display); }
@@ -114,10 +128,9 @@ h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 26px
   font-family: var(--f-display); font-weight: 600; font-size: 20px; cursor: pointer;
 }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.btn.good { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.good { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
 .btn.wide { grid-column: 1 / -1; }
 .btn:active { transform: translateY(1px); }
-.btn[hidden] { display: none; }
 
 .end { text-align: center; padding: 28px 18px; display: grid; gap: 14px; justify-items: center; }
 .end h2 { margin: 0; font-family: var(--f-display); font-size: 30px; line-height: 1.1; }
@@ -129,6 +142,15 @@ h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 26px
 details { color: var(--muted); font-size: 14px; }
 summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
 details p { margin: 6px 0 0; }
+.set { display: grid; gap: 8px; padding-top: 4px; }
+.set-t { margin: 8px 0 0; color: var(--ink); font-weight: 800; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lts { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
+.seg button, .lt {
+  min-height: 46px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface);
+  color: var(--ink); font-family: var(--f-display); font-weight: 600; font-size: 18px; cursor: pointer;
+}
+.seg button[aria-pressed="true"], .lt[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
 @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -141,7 +163,7 @@ details p { margin: 6px 0 0; }
 <main class="app">
   <header class="top">
     <div>
-      <h1>Sílabas con M</h1>
+      <h1>Práctica de sílabas</h1>
       <p class="hello"><span id="date"></span></p>
     </div>
     <div class="count" id="counter" aria-live="polite">1 de 20</div>
@@ -167,6 +189,8 @@ details p { margin: 6px 0 0; }
       <canvas id="ink"></canvas>
     </div>
 
+    <div class="options" id="options" hidden></div>
+
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
 
     <div class="actions">
@@ -181,15 +205,25 @@ details p { margin: 6px 0 0; }
   <section id="end" class="card end" hidden>
     <h2>¡Terminaste los 20 de hoy!</h2>
     <div class="stars" id="stars" aria-hidden="true"></div>
+    <p id="score"></p>
     <p>Mañana habrá ejercicios nuevos.</p>
     <button class="btn" id="again" type="button">Practicar otra vez hoy</button>
   </section>
 
-  <details>
+  <details id="adult">
     <summary>Para el adulto</summary>
-    <p>Cada ejercicio busca que la niña reconozca sola con qué sílaba comienza el dibujo. Mira el dibujo, dice su nombre y decide por su cuenta. La pantalla no se lo indica y no hay opciones para elegir: la respuesta es lo que ella escribe con el dedo.</p>
-    <p>Al tocar Listo aparece la palabra con la sílaba resaltada y un modelo gris detrás de su escritura. Ella, con ayuda de un adulto si hace falta, compara y toca "Está igual". Si no se parece, toca "Escribir otra vez" y practica pasando el dedo por la letra gris.</p>
-    <p>Cada día cambian los dibujos y el orden. El botón con el parlante dice solo el nombre del dibujo, para confirmar que reconoció el objeto.</p>
+    <div class="set">
+      <p class="set-t">Cómo responde</p>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-mode="write" aria-pressed="true">Escribir</button>
+        <button type="button" data-mode="pick" aria-pressed="false">Elegir</button>
+      </div>
+      <p class="set-t">Letras de práctica</p>
+      <div class="lts" id="letters"></div>
+      <p><b>Escribir:</b> la niña mira el dibujo, dice su nombre y decide sola con qué sílaba comienza. La pantalla no se lo indica: la respuesta es lo que escribe con el dedo. Al tocar Listo aparece la palabra con la sílaba resaltada y un modelo gris para comparar. Si no se parece, repasa la letra gris.</p>
+      <p><b>Elegir:</b> aparecen seis sílabas en un orden distinto cada vez. Hay sílabas con la misma vocal y otras con la misma consonante, así que tiene que reconocer el sonido inicial. Si se equivoca, esa opción se apaga y puede intentar de nuevo. Después de dos errores se marca la correcta.</p>
+      <p>Cada día cambian los dibujos y el orden. El botón con el parlante dice solo el nombre del dibujo. Al terminar se muestra cuántas respondió bien al primer intento. Si cambias las letras durante el día, el avance se mantiene.</p>
+    </div>
   </details>
 </main>
 
@@ -197,22 +231,60 @@ details p { margin: 6px 0 0; }
 (function () {
   'use strict';
 
-  var POOL = {
+  var CONS = ['M', 'P', 'L', 'S', 'T', 'N', 'D'];
+  var VOWELS = ['A', 'E', 'I', 'O', 'U'];
+  var VOCAB = {
     MA: [['manzana','🍎'],['mano','✋'],['mariposa','🦋'],['maleta','🧳'],['martillo','🔨'],['mapa','🗺️'],['mamá','👩']],
     ME: [['melón','🍈'],['medias','🧦'],['metro','🚇'],['médico','🧑‍⚕️'],['mecánico','🧑‍🔧']],
     MI: [['micro','🚌'],['miel','🍯'],['micrófono','🎤'],['microscopio','🔬']],
     MO: [['moto','🏍️'],['mono','🐒'],['mochila','🎒'],['montaña','⛰️'],['moño','🎀']],
-    MU: [['mundo','🌍'],['murciélago','🦇'],['música','🎵'],['muñeco de nieve','⛄']]
+    MU: [['mundo','🌍'],['murciélago','🦇'],['música','🎵'],['muñeco de nieve','⛄']],
+
+    PA: [['pan','🍞'],['pato','🦆'],['papa','🥔'],['payaso','🤡'],['paraguas','☂️'],['pájaro','🐦'],['palta','🥑']],
+    PE: [['pelota','⚽'],['pera','🍐'],['perro','🐶'],['pepino','🥒'],['pescado','🐟']],
+    PI: [['piña','🍍'],['pizza','🍕'],['pirata','🏴‍☠️'],['pingüino','🐧']],
+    PO: [['pollo','🍗'],['policía','👮'],['polera','👕'],['pollito','🐤']],
+    PU: [['pulpo','🐙'],['puño','👊'],['pulmón','🫁']],
+
+    LA: [['lápiz','✏️'],['ladrillo','🧱'],['lagarto','🦎'],['lana','🧶'],['langosta','🦞']],
+    LE: [['león','🦁'],['leche','🥛'],['lechuga','🥬'],['lengua','👅'],['lentes','👓']],
+    LI: [['libro','📖'],['limón','🍋'],['linterna','🔦']],
+    LO: [['lobo','🐺'],['loro','🦜'],['locomotora','🚂']],
+    LU: [['luna','🌙'],['lupa','🔍']],
+
+    SA: [['sandía','🍉'],['sapo','🐸'],['sartén','🍳'],['salchicha','🌭']],
+    SE: [['semáforo','🚦'],['serpiente','🐍'],['semilla','🌱'],['semana','🗓️']],
+    SI: [['silla','🪑'],['sirena','🧜'],['sillón','🛋️']],
+    SO: [['sol','☀️'],['sopa','🍲'],['sombrero','👒'],['sombrilla','⛱️']],
+    SU: [['supermercado','🛒'],['sudor','💦'],['suma','➕']],
+
+    TA: [['taza','☕'],['tambor','🥁'],['taxi','🚕'],['taco','🌮']],
+    TE: [['teléfono','📞'],['tenedor','🍴'],['televisión','📺'],['teatro','🎭']],
+    TI: [['tiburón','🦈'],['tijeras','✂️'],['tigre','🐯'],['timbre','🔔']],
+    TO: [['tomate','🍅'],['toro','🐂'],['tortuga','🐢'],['torta','🍰'],['tornado','🌪️']],
+    TU: [['tulipán','🌷'],['turbante','👳']],
+
+    NA: [['naranja','🍊'],['nariz','👃'],['nave','🚀'],['navidad','🎄']],
+    NE: [['neblina','🌫️'],['nevada','🌨️']],
+    NI: [['niño','👦'],['niña','👧']],
+    NO: [['noche','🌃'],['nopal','🌵'],['noria','🎡']],
+    NU: [['nube','☁️'],['número','🔢']],
+
+    DA: [['dado','🎲'],['danza','💃'],['dardo','🎯']],
+    DE: [['dedo','☝️'],['delfín','🐬'],['detective','🕵️'],['desierto','🏜️']],
+    DI: [['dinosaurio','🦖'],['disco','💿'],['dinero','💵'],['dibujo','🎨']],
+    DO: [['dona','🍩'],['dolor','🤕'],['dormir','😴']],
+    DU: [['ducha','🚿'],['dulce','🍬'],['durazno','🍑']]
   };
-  var SYLS = ['MA', 'ME', 'MI', 'MO', 'MU'];
   var TOTAL = 20;
-  var PRAISE = ['¡Muy bien!', '¡Lo lograste!', '¡Excelente!', '¡Qué bien escribes!', '¡Genial!'];
+  var PRAISE = ['¡Muy bien!', '¡Lo lograste!', '¡Excelente!', '¡Qué bien lo haces!', '¡Genial!'];
   var KEY = 'silabas-m-v1';
+  var KEY_SET = 'silabas-ajustes-v1';
 
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* ---------- plan del día ---------- */
+  /* ---------- azar y plan del día ---------- */
   function todayStr() {
     var d = new Date();
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -239,36 +311,62 @@ details p { margin: 6px 0 0; }
     }
     return a;
   }
-  function buildPlan(dateStr) {
-    var rand = rng(hashStr(dateStr));
-    var picks = {};
-    SYLS.forEach(function (s) { picks[s] = shuffle(POOL[s], rand).slice(0, 4); });
+  function buildPlan(dateStr, letters, round) {
+    var rand = rng(hashStr(dateStr + '|' + letters.join('') + '|' + round));
+    var queues = {}, words = {}, ptr = {};
     var plan = [], last = null;
-    for (var r = 0; r < 4; r++) {
-      var round = shuffle(SYLS, rand);
-      if (round[0] === last) { var t = round[0]; round[0] = round[1]; round[1] = t; }
-      last = round[round.length - 1];
-      round.forEach(function (s) { plan.push({ syl: s, w: picks[s][r][0], pic: picks[s][r][1] }); });
+    while (plan.length < TOTAL) {
+      var order = shuffle(letters, rand);
+      for (var o = 0; o < order.length && plan.length < TOTAL; o++) {
+        var c = order[o];
+        if (!queues[c] || !queues[c].length) { queues[c] = shuffle(VOWELS, rand); }
+        var v = queues[c].shift();
+        if (c + v === last && queues[c].length) { var v2 = queues[c].shift(); queues[c].push(v); v = v2; }
+        var syl = c + v;
+        if (!words[syl]) { words[syl] = shuffle(VOCAB[syl], rand); ptr[syl] = 0; }
+        var w = words[syl][ptr[syl] % words[syl].length];
+        ptr[syl] += 1;
+        plan.push({ syl: syl, w: w[0], pic: w[1] });
+        last = syl;
+      }
     }
     return plan;
   }
 
-  /* ---------- estado ---------- */
-  // mode: 'write' (escribe sola), 'compare' (compara con el modelo), 'trace' (repasa la letra gris), 'done'
-  var date = todayStr();
-  var plan = buildPlan(date);
-  var n = 0;
-  var i = 0;
-  var mode = 'write';
-  var strokes = [];
+  /* ---------- ajustes y avance ---------- */
+  var settings = { letters: CONS.slice(), mode: 'write' };
+  try {
+    var s0 = JSON.parse(localStorage.getItem(KEY_SET) || 'null');
+    if (s0) {
+      if (s0.mode === 'pick' || s0.mode === 'write') settings.mode = s0.mode;
+      if (Array.isArray(s0.letters)) {
+        var ls = CONS.filter(function (c) { return s0.letters.indexOf(c) >= 0; });
+        if (ls.length) settings.letters = ls;
+      }
+    }
+  } catch (e) {}
+  function saveSettings() { try { localStorage.setItem(KEY_SET, JSON.stringify(settings)); } catch (e) {} }
 
+  var date = todayStr();
+  var n = 0, ft = 0, round = 0, i = 0;
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.date === date && typeof saved.n === 'number') { n = Math.max(0, Math.min(TOTAL, saved.n)); }
+    if (saved && saved.date === date && typeof saved.n === 'number') {
+      n = Math.max(0, Math.min(TOTAL, saved.n));
+      ft = Math.max(0, Math.min(n, saved.ft || 0));
+      round = saved.round || 0;
+    }
   } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ date: date, n: n, ft: ft, round: round })); } catch (e) {} }
+
+  var plan = buildPlan(date, settings.letters, round);
   i = Math.min(n, TOTAL);
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ date: date, n: n })); } catch (e) {} }
+  // phase: 'write' | 'compare' | 'trace' | 'pick' | 'done'
+  var phase = 'write';
+  var strokes = [];
+  var opts = [];
+  var missedThis = false, misses = 0, missedSyls = {}, lastPos = -1;
 
   /* ---------- voz y sonido ---------- */
   var voice = null;
@@ -348,6 +446,7 @@ details p { margin: 6px 0 0; }
   }
 
   function drawGuide() {
+    if (!W) return;
     var x = gC.getContext('2d');
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.clearRect(0, 0, W, H);
@@ -360,7 +459,7 @@ details p { margin: 6px 0 0; }
     x.setLineDash([6, 8]);
     x.beginPath(); x.moveTo(12, mid); x.lineTo(W - 12, mid); x.stroke();
     x.setLineDash([]);
-    if (mode !== 'write') {
+    if (phase === 'compare' || phase === 'trace' || (phase === 'done' && settings.mode === 'write')) {
       x.font = fontStr(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
       x.fillStyle = css('--guide');
       x.fillText(curSyl(), W / 2, baseY);
@@ -376,6 +475,7 @@ details p { margin: 6px 0 0; }
     return x;
   }
   function redrawInk() {
+    if (!W) return;
     var x = inkCtx();
     x.clearRect(0, 0, W, H);
     strokes.forEach(function (s) {
@@ -393,7 +493,7 @@ details p { margin: 6px 0 0; }
     var r = iC.getBoundingClientRect();
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
   }
-  function canWrite() { return mode === 'write' || mode === 'trace'; }
+  function canWrite() { return phase === 'write' || phase === 'trace'; }
 
   iC.addEventListener('pointerdown', function (e) {
     if (!canWrite()) return;
@@ -416,7 +516,7 @@ details p { margin: 6px 0 0; }
   function endStroke() {
     if (!drawing) return;
     drawing = false; cur = null;
-    if (mode === 'trace' && evaluateTrace().pass) success();
+    if (phase === 'trace' && evaluateTrace().pass) success();
   }
   iC.addEventListener('pointerup', endStroke);
   iC.addEventListener('pointercancel', endStroke);
@@ -460,6 +560,63 @@ details p { margin: 6px 0 0; }
     return any && strokes.length >= 2 && (maxX - minX) >= 0.28 && (maxY - minY) >= 0.2;
   }
 
+  /* ---------- opciones para elegir ---------- */
+  function buildOptions(ex) {
+    var c = ex.syl.charAt(0), v = ex.syl.charAt(1);
+    var chosen = {}; chosen[ex.syl] = true;
+    var out = [ex.syl];
+    function take(list, k) {
+      var l = shuffle(list, Math.random);
+      for (var q = 0; q < l.length && k > 0; q++) {
+        if (chosen[l[q]]) continue;
+        out.push(l[q]); chosen[l[q]] = true; k--;
+      }
+      return k;
+    }
+    function sameVowel(cs) { return cs.filter(function (x) { return x !== c; }).map(function (x) { return x + v; }); }
+    var sameCons = VOWELS.filter(function (x) { return x !== v; }).map(function (x) { return c + x; });
+    var r1 = take(sameVowel(settings.letters), 3);
+    var r2 = take(sameCons, 2);
+    var rest = r1 + r2;
+    if (rest > 0) rest = take(sameCons, rest);
+    if (rest > 0) rest = take(sameVowel(CONS), rest);
+    var all = [];
+    CONS.forEach(function (x) { VOWELS.forEach(function (y) { all.push(x + y); }); });
+    if (rest > 0) take(all, rest);
+    out = shuffle(out, Math.random);
+    var pos = out.indexOf(ex.syl);
+    if (pos === lastPos && out.length > 1) {
+      var other = (pos + 1 + Math.floor(Math.random() * (out.length - 1))) % out.length;
+      var tmp = out[pos]; out[pos] = out[other]; out[other] = tmp;
+      pos = other;
+    }
+    lastPos = pos;
+    return out;
+  }
+
+  function renderOptions() {
+    var box = $('options');
+    box.innerHTML = '';
+    var correct = plan[i].syl;
+    opts.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.setAttribute('data-syl', s);
+      b.textContent = s;
+      if (phase === 'done') {
+        b.disabled = true;
+        b.classList.add(s === correct ? 'ok' : 'dim');
+      } else if (missedSyls[s]) {
+        b.disabled = true;
+        b.classList.add('miss');
+      } else if (misses >= 2 && s === correct) {
+        b.classList.add('hint');
+      }
+      box.appendChild(b);
+    });
+  }
+
   /* ---------- pantalla ---------- */
   function buildStatic() {
     var t = $('ticks'); t.innerHTML = '';
@@ -468,9 +625,24 @@ details p { margin: 6px 0 0; }
     for (var q = 0; q < TOTAL; q++) {
       st.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>');
     }
+    var lt = $('letters'); lt.innerHTML = '';
+    CONS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lt'; b.setAttribute('data-c', c); b.textContent = c;
+      lt.appendChild(b);
+    });
     try {
-      $('date').textContent = new Date().toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short' });
+      $('date').textContent = new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
     } catch (e) { $('date').textContent = date; }
+  }
+
+  function syncSettingsUI() {
+    Array.prototype.forEach.call($('modeSeg').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === settings.mode ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call($('letters').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', settings.letters.indexOf(b.getAttribute('data-c')) >= 0 ? 'true' : 'false');
+    });
   }
 
   function setMsg(text, kind) {
@@ -488,17 +660,22 @@ details p { margin: 6px 0 0; }
     for (var k = 0; k < TOTAL; k++) {
       ticks[k].className = 'tick' + (k < n ? ' done' : (k === i && !over ? ' now' : ''));
     }
-    if (over) { $('counter').textContent = '20 de 20'; return; }
+    if (over) {
+      $('counter').textContent = '20 de 20';
+      $('score').textContent = ft + ' de 20 al primer intento';
+      return;
+    }
 
-    var ex = plan[i];
+    var ex = plan[i], pick = settings.mode === 'pick';
+    var revealed = phase === 'compare' || phase === 'trace' || phase === 'done';
     $('counter').textContent = (i + 1) + ' de ' + TOTAL;
     var pic = $('pic');
     pic.textContent = ex.pic;
-    pic.setAttribute('aria-label', mode === 'write' ? 'dibujo' : ex.w);
+    pic.setAttribute('aria-label', revealed ? ex.w : 'dibujo');
     pic.classList.remove('pop');
 
     var word = $('word');
-    if (mode === 'write') {
+    if (!revealed) {
       word.innerHTML = '<span class="wait">Di en voz alta lo que ves</span>';
     } else {
       var up = ex.w.toUpperCase();
@@ -506,39 +683,53 @@ details p { margin: 6px 0 0; }
     }
 
     var pr = $('prompt');
-    if (mode === 'write') {
+    if (phase === 'write') {
       pr.textContent = '¿Con qué sílaba comienza? Escríbela con el dedo en el cuaderno.';
-    } else if (mode === 'compare') {
+    } else if (phase === 'pick') {
+      pr.textContent = '¿Con qué sílaba comienza? Toca la que es.';
+    } else if (phase === 'compare') {
       pr.innerHTML = 'Comienza con <span class="hl">' + ex.syl + '</span>. Mira la letra gris y compárala con la tuya.';
-    } else if (mode === 'trace') {
+    } else if (phase === 'trace') {
       pr.innerHTML = 'Pasa el dedo por la letra gris para escribir <span class="hl">' + ex.syl + '</span>.';
     } else {
       pr.innerHTML = 'Comienza con <span class="hl">' + ex.syl + '</span>.';
     }
 
-    var writing = mode === 'write' || mode === 'trace';
+    show('board', !pick);
+    show('options', pick);
+    if (pick) renderOptions();
+
+    var writing = !pick && (phase === 'write' || phase === 'trace');
     show('clear', writing);
     show('done', writing);
-    show('redo', mode === 'compare');
-    show('same', mode === 'compare');
-    show('next', mode === 'done');
+    show('redo', !pick && phase === 'compare');
+    show('same', !pick && phase === 'compare');
+    show('next', phase === 'done');
     $('next').textContent = (i === TOTAL - 1) ? 'Terminar' : 'Siguiente';
-    layout(); drawGuide(); redrawInk();
+    if (!pick) { layout(); drawGuide(); redrawInk(); }
   }
 
-  function speakName() {
-    say([{ t: plan[i].w, r: 0.75 }]);
+  function startExercise() {
+    phase = settings.mode === 'pick' ? 'pick' : 'write';
+    strokes = []; drawing = false;
+    missedThis = false; misses = 0; missedSyls = {};
+    opts = (settings.mode === 'pick' && i < TOTAL) ? buildOptions(plan[i]) : [];
+    setMsg('');
+    render();
   }
+
+  function speakName() { say([{ t: plan[i].w, r: 0.75 }]); }
   function speakAll() {
     var ex = plan[i];
     say([{ t: ex.w, r: 0.75 }, { t: 'comienza con', r: 0.8 }, { t: ex.syl.toLowerCase(), r: 0.6 }]);
   }
 
   function success() {
-    if (mode === 'done') return;
-    mode = 'done';
+    if (phase === 'done') return;
+    phase = 'done';
     drawing = false;
     n = Math.max(n, i + 1);
+    if (!missedThis) ft = Math.min(n, ft + 1);
     save();
     setMsg(PRAISE[i % PRAISE.length], 'ok');
     chime();
@@ -549,21 +740,34 @@ details p { margin: 6px 0 0; }
 
   function goNext() {
     i += 1;
-    mode = 'write'; strokes = []; drawing = false;
-    setMsg('');
-    render();
+    startExercise();
     window.scrollTo(0, 0);
   }
 
-  /* ---------- botones ---------- */
+  /* ---------- eventos ---------- */
   $('hear').addEventListener('click', function () {
-    if (mode === 'write') { speakName(); } else { speakAll(); }
+    if (phase === 'write' || phase === 'pick') { speakName(); } else { speakAll(); }
   });
+
+  $('options').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.opt') : null;
+    if (!b || phase !== 'pick') return;
+    var s = b.getAttribute('data-syl');
+    say([{ t: s.toLowerCase(), r: 0.6 }]);
+    if (s === plan[i].syl) {
+      success();
+    } else {
+      missedThis = true; misses += 1; missedSyls[s] = true;
+      setMsg('Casi. Escucha otra vez el nombre y busca con qué sílaba comienza.', 'help');
+      renderOptions();
+    }
+  });
+
   $('clear').addEventListener('click', function () {
     strokes = []; setMsg(''); redrawInk();
   });
   $('done').addEventListener('click', function () {
-    if (mode === 'trace') {
+    if (phase === 'trace') {
       if (!strokes.length) { setMsg('Pasa el dedo por la letra gris.', 'help'); return; }
       var r = evaluateTrace();
       if (r.pass) { success(); return; }
@@ -575,26 +779,48 @@ details p { margin: 6px 0 0; }
       setMsg('Escribe la sílaba con el dedo. Son dos letras.', 'help');
       return;
     }
-    mode = 'compare';
+    phase = 'compare';
     setMsg('');
     render();
     speakAll();
   });
   $('same').addEventListener('click', success);
   $('redo').addEventListener('click', function () {
-    mode = 'trace'; strokes = []; setMsg('');
+    phase = 'trace'; strokes = []; missedThis = true; setMsg('');
     render();
   });
   $('next').addEventListener('click', goNext);
   $('again').addEventListener('click', function () {
-    n = 0; i = 0; save();
-    mode = 'write'; strokes = [];
-    setMsg(''); render(); size();
+    n = 0; ft = 0; i = 0; round += 1; save();
+    plan = buildPlan(date, settings.letters, round);
+    startExercise(); size();
+  });
+
+  $('modeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    settings.mode = b.getAttribute('data-mode');
+    saveSettings(); syncSettingsUI();
+    startExercise(); size();
+  });
+  $('letters').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var c = b.getAttribute('data-c');
+    var has = settings.letters.indexOf(c) >= 0;
+    if (has && settings.letters.length === 1) return;
+    var next = has ? settings.letters.filter(function (x) { return x !== c; }) : settings.letters.concat([c]);
+    settings.letters = CONS.filter(function (x) { return next.indexOf(x) >= 0; });
+    saveSettings(); syncSettingsUI();
+    plan = buildPlan(date, settings.letters, round);
+    i = Math.min(n, TOTAL);
+    startExercise(); size();
   });
 
   /* ---------- arranque ---------- */
   buildStatic();
-  render();
+  syncSettingsUI();
+  startExercise();
   size();
   if (window.ResizeObserver) { new ResizeObserver(function () { size(); }).observe(board); }
   else { window.addEventListener('resize', size); }
