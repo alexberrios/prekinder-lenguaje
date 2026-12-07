@@ -69,6 +69,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .app { max-width: 520px; margin: 0 auto; display: grid; gap: 14px; }
+.stack { display: grid; gap: 14px; min-width: 0; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -259,7 +260,7 @@ details p { margin: 6px 0 0; }
     </button>
   </section>
 
-  <section id="play" class="app" hidden>
+  <section id="play" class="stack" hidden>
     <div class="stage">
       <div class="pic" id="pic" role="img" aria-label="dibujo"></div>
       <div class="word" id="word"></div>
