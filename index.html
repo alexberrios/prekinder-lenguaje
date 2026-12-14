@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Práctica de sílabas</title>
+<title>Elige un juego</title>
+<link rel="icon" href="data:,">
 <meta name="claude:search" content="Juego de práctica de sílabas para niños de preescolar. Se muestra un dibujo grande y el niño elige o escribe con el dedo la sílaba con la que comienza su nombre, con las consonantes M, P, L, S, T, N y D. Un perrito schnauzer animado lee el nombre del dibujo y reacciona a cada respuesta. Hay 20 ejercicios al día, una barra de progreso y un resumen final. Tiene aspecto de cuaderno cálido, con fondo crema, tarjetas blancas y botones grandes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,51 +14,51 @@
 [hidden] { display: none !important; }
 :root {
   color-scheme: light;
-  --bg-main: #FAF7F0;
+  --bg-main: #FFF6E6;
   --bg-card: #FFFFFF;
-  --border-soft: #E5DFD3;
-  --text-main: #2B303A;
-  --text-muted: #5E6573;
-  --primary: #2B7A9B;
+  --border-soft: #EEDFC4;
+  --text-main: #242242;
+  --text-muted: #5A5878;
+  --primary: #0362B5;
   --on-primary: #FFFFFF;
-  --primary-ink: #2B7A9B;
-  --primary-soft: #E3EFF4;
-  --accent-audio: #F2A93B;
-  --on-accent: #2B303A;
+  --primary-ink: #0362B5;
+  --primary-soft: #E1EEFA;
+  --accent-audio: #F5C05C;
+  --on-accent: #242242;
   --star-edge: #C98A1B;
-  --success: #3D9970;
+  --success: #278157;
   --on-success: #FFFFFF;
-  --success-soft: #E2F1EA;
-  --success-ink: #256B4A;
-  --retry: #D96B52;
+  --success-soft: #E0F2E9;
+  --success-ink: #1F6B49;
+  --retry: #BF4762;
   --on-retry: #FFFFFF;
-  --retry-soft: #FBE8E3;
-  --retry-ink: #A8452F;
-  --guide-gray: #A0AAB2;
-  --pen: #2B7A9B;
-  --pic-bg: #FFF4DD;
-  --rule: rgba(43, 122, 155, .08);
-  --shadow: 0 3px 0 rgba(43, 48, 58, .14), 0 7px 14px rgba(43, 48, 58, .10);
+  --retry-soft: #FBE6EB;
+  --retry-ink: #A23A53;
+  --guide-gray: #A3A6B8;
+  --pen: #0362B5;
+  --pic-bg: #FAE9C8;
+  --rule: rgba(3, 98, 181, .08);
+  --shadow: 0 3px 0 rgba(36, 34, 66, .14), 0 7px 14px rgba(36, 34, 66, .10);
   --f-letters: 'Andika', 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
   --f-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-main: #1F2228; --bg-card: #2B2F37; --border-soft: #3E434D; --text-main: #F3EFE6; --text-muted: #B7BCC7;
-    --primary-ink: #8CCBE2; --primary-soft: #24414C;
+    --bg-main: #1B1D2E; --bg-card: #262940; --border-soft: #3A3E5A; --text-main: #FFF6E6; --text-muted: #B9BBD0;
+    --primary-ink: #8FC3F2; --primary-soft: #1E3550;
     --success: #5CC49A; --on-success: #12291F; --success-soft: #1E3A2E; --success-ink: #8EDDBA;
-    --retry: #E8836C; --on-retry: #2B1410; --retry-soft: #43251F; --retry-ink: #F2A593;
-    --guide-gray: #6F7886; --pen: #8CCBE2; --pic-bg: #3A352B; --rule: rgba(140, 203, 226, .07);
+    --retry: #F08AA0; --on-retry: #2E0F18; --retry-soft: #452231; --retry-ink: #F5A9BA;
+    --guide-gray: #6F7490; --pen: #8FC3F2; --pic-bg: #3A3326; --rule: rgba(143, 195, 242, .07);
     --shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 7px 14px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg-main: #1F2228; --bg-card: #2B2F37; --border-soft: #3E434D; --text-main: #F3EFE6; --text-muted: #B7BCC7;
-  --primary-ink: #8CCBE2; --primary-soft: #24414C;
+  --bg-main: #1B1D2E; --bg-card: #262940; --border-soft: #3A3E5A; --text-main: #FFF6E6; --text-muted: #B9BBD0;
+  --primary-ink: #8FC3F2; --primary-soft: #1E3550;
   --success: #5CC49A; --on-success: #12291F; --success-soft: #1E3A2E; --success-ink: #8EDDBA;
-  --retry: #E8836C; --on-retry: #2B1410; --retry-soft: #43251F; --retry-ink: #F2A593;
-  --guide-gray: #6F7886; --pen: #8CCBE2; --pic-bg: #3A352B; --rule: rgba(140, 203, 226, .07);
+  --retry: #F08AA0; --on-retry: #2E0F18; --retry-soft: #452231; --retry-ink: #F5A9BA;
+  --guide-gray: #6F7490; --pen: #8FC3F2; --pic-bg: #3A3326; --rule: rgba(143, 195, 242, .07);
   --shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 7px 14px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -137,7 +138,7 @@ h1 { margin: 0; font-weight: 900; font-size: 24px; line-height: 1.1; letter-spac
 }
 .hear svg { width: 34px; height: 34px; }
 .hear:active { transform: scale(.94); }
-.hear.speaking { box-shadow: var(--shadow), 0 0 0 6px rgba(242, 169, 59, .38); }
+.hear.speaking { box-shadow: var(--shadow), 0 0 0 6px rgba(245, 192, 92, .38); }
 
 /* Schnauzer y globo */
 .coach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
@@ -247,6 +248,24 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
 }
 .seg2 button[aria-pressed="true"], .lt[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
+/* números: objetos grandes para arrastrar o tocar */
+.math-hear { width: 100%; }
+.math-scene { width: 100%; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; padding: 12px; }
+.math-area { min-width: 0; min-height: 180px; border: 2px dashed var(--border-soft); border-radius: 18px; padding: 8px; display: grid; align-content: start; gap: 6px; background: var(--pic-bg); }
+.math-area > b { text-align: center; font-size: 17px; }
+.math-area.basket { border-style: solid; border-color: var(--accent-audio); }
+.basket-icon { text-align: center; font-size: 50px; line-height: 1; }
+.math-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.math-object {
+  width: 64px; height: 64px; flex: none; padding: 0; border: 2px solid var(--border-soft); border-radius: 16px;
+  background: var(--bg-card); font-size: 42px; line-height: 1; cursor: grab; touch-action: none; user-select: none;
+  -webkit-user-select: none; box-shadow: var(--shadow); position: relative;
+}
+.math-scene.compact .math-items { gap: 6px; }
+.math-scene.compact .math-object { width: 40px; height: 40px; border-radius: 12px; font-size: 28px; }
+.math-object:active:not(:disabled) { cursor: grabbing; }
+.math-object:disabled { cursor: default; }
+
 /* confeti */
 #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
 .cf { position: absolute; border-radius: 2px; }
@@ -290,10 +309,10 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
 <main class="app">
   <header class="top">
     <div class="ttl">
-      <h1>Práctica de sílabas</h1>
+      <h1 id="title">Elige un juego</h1>
       <p class="hello" id="date"></p>
     </div>
-    <div class="chip" id="chip">
+    <div class="chip" id="chip" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
       <span id="counter" aria-live="polite">1 de 20</span>
     </div>
@@ -302,7 +321,27 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
     </button>
   </header>
-  <div class="bar" id="prog" role="progressbar" aria-label="Progreso del día" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"></div>
+  <div class="bar" id="prog" role="progressbar" aria-label="Progreso del día" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" hidden></div>
+
+  <div id="gameNav" hidden>
+    <button class="btn" id="backMenu" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>Volver al menú</span>
+    </button>
+  </div>
+
+  <section id="menu" class="panel">
+    <div class="mascot idle"></div>
+    <h2>¿Qué quieres jugar?</h2>
+    <button class="btn primary" id="chooseSyllables" type="button">
+      <span aria-hidden="true">🔤</span>
+      <span>Sílabas</span>
+    </button>
+    <button class="btn primary" id="chooseMath" type="button">
+      <span aria-hidden="true">🔢</span>
+      <span>Números</span>
+    </button>
+  </section>
 
   <section id="start" class="panel" hidden>
     <div class="mascot idle"></div>
@@ -384,6 +423,43 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     <button class="btn" id="again" type="button"><span>Practicar otra vez hoy</span></button>
   </section>
 
+  <section id="math" class="stack" hidden>
+    <div class="panel" id="mathHome">
+      <div class="mascot idle"></div>
+      <h2>¡Vamos a jugar con números!</h2>
+      <p id="mathStartNote"></p>
+      <button class="btn primary" id="mathGo" type="button"><span>¡Empezar!</span></button>
+    </div>
+    <div class="stack" id="mathPlay" hidden>
+      <div class="coach">
+        <button class="mascot idle" id="mathPup" type="button" aria-label="Toca al perrito para escuchar la pregunta"></button>
+        <div class="bubble"><span id="mathPrompt"></span></div>
+      </div>
+      <button class="btn math-hear" id="mathHear" type="button"><span aria-hidden="true">🔊</span><span>Escuchar otra vez</span></button>
+      <div class="stage math-scene" id="mathScene">
+        <div class="math-area" id="mathPile"><b>Mesa</b><div class="math-items" id="mathPileItems"></div></div>
+        <div class="math-area basket" id="mathBasket"><b>Canasto</b><span class="basket-icon" aria-hidden="true">🧺</span><div class="math-items" id="mathBasketItems"></div></div>
+      </div>
+      <div class="options" id="mathOptions" hidden></div>
+      <p class="msg" id="mathMsg" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn primary wide" id="mathDone" type="button"><span>Listo</span></button>
+        <button class="btn primary wide" id="mathNext" type="button" hidden><span id="mathNextTxt">Siguiente</span></button>
+      </div>
+    </div>
+    <div class="panel" id="mathEnd" hidden>
+      <div class="mascot happy"></div>
+      <h2>¡Ganaste las 10 estrellas de hoy!</h2>
+      <div class="stars" id="mathStars" aria-hidden="true"></div>
+      <div class="split">
+        <div class="stat ok"><b id="mathFtN">0</b><span>Al primer intento</span></div>
+        <div class="stat again"><b id="mathRtN">0</b><span>Repasadas</span></div>
+      </div>
+      <p>Mañana habrá ejercicios nuevos.</p>
+      <button class="btn" id="mathAgain" type="button"><span>Practicar otra vez hoy</span></button>
+    </div>
+  </section>
+
   <section class="gate-wrap">
     <button class="gate" id="gate" type="button" aria-expanded="false" aria-controls="adultPanel">
       <span class="gate-fill" aria-hidden="true"></span>
@@ -401,6 +477,12 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
       <p><b>Escribir:</b> la niña mira el dibujo, dice su nombre y decide sola con qué sílaba comienza. La pantalla no se lo indica: la respuesta es lo que escribe con el dedo. Al tocar Listo aparece la palabra con la sílaba resaltada y un modelo gris para comparar. Si no se parece, repasa la letra gris.</p>
       <p><b>Elegir:</b> aparecen seis sílabas en un orden distinto cada vez. Hay sílabas con la misma vocal y otras con la misma consonante, así que tiene que reconocer el sonido inicial. Si se equivoca, esa opción se apaga y puede intentar de nuevo. Después de dos errores se marca la correcta.</p>
       <p>Cada día cambian los dibujos y el orden. Tocar el dibujo, el parlante o al perrito dice solo el nombre. Al comenzar cada ejercicio una voz lee la pregunta; el parlante de arriba la silencia. Al terminar se muestra cuántas respondió bien al primer intento y cuántas repasó. Si cambias las letras durante el día, el avance se mantiene.</p>
+      <p class="set-t">Números: hasta</p>
+      <div class="seg2" id="mathRangeSeg">
+        <button type="button" data-range="5" aria-pressed="true">5</button>
+        <button type="button" data-range="10" aria-pressed="false">10</button>
+      </div>
+      <p><b>Números:</b> hay cuatro tipos de ejercicio: Agregar, Quitar, Completar hasta N y Contar y elegir número. En los tres primeros, la niña mueve objetos entre la mesa y el canasto y después elige el número; en Contar, los objetos ya están en el canasto y solo elige cuántos hay. Puedes elegir un rango hasta 5 o hasta 10. El cambio se aplica desde el próximo ejercicio y el avance del día se mantiene.</p>
     </div>
   </section>
 </main>
@@ -456,6 +538,23 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     DU: [['ducha','🚿'],['dulce','🍬'],['durazno','🍑']]
   };
   var TOTAL = 20;
+  var MATH_TOTAL = 10;
+  var MATH_KEY = 'numeros-v1';
+  var MATH_SETTINGS_KEY = 'numeros-ajustes-v1';
+  var MATH_TYPES = ['add', 'remove', 'complete', 'count'];
+  var MATH_ITEMS = [
+    { emoji: '🍎', one: 'manzana', many: 'manzanas', article: 'Cuántas' },
+    { emoji: '🥚', one: 'huevo', many: 'huevos', article: 'Cuántos' },
+    { emoji: '🥕', one: 'zanahoria', many: 'zanahorias', article: 'Cuántas' },
+    { emoji: '⚽', one: 'pelota', many: 'pelotas', article: 'Cuántas' },
+    { emoji: '🦆', one: 'pato', many: 'patos', article: 'Cuántos' }
+  ];
+  var mathSettings = { range: 5 };
+  try {
+    var mathSavedSettings = JSON.parse(localStorage.getItem(MATH_SETTINGS_KEY) || 'null');
+    if (mathSavedSettings && (mathSavedSettings.range === 5 || mathSavedSettings.range === 10)) mathSettings.range = mathSavedSettings.range;
+  } catch (e) {}
+  function saveMathSettings() { try { localStorage.setItem(MATH_SETTINGS_KEY, JSON.stringify(mathSettings)); } catch (e) {} }
   var PRAISE = ['¡Muy bien!', '¡Lo lograste!', '¡Excelente!', '¡Qué bien lo haces!', '¡Genial!'];
   var KEY = 'silabas-m-v1';
   var KEY_SET = 'silabas-ajustes-v1';
@@ -515,6 +614,41 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     return plan;
   }
 
+  function buildMathPlan(dateStr, range, types, round) {
+    var rand = rng(hashStr(dateStr + '|numeros|' + range + '|' + types.join(',') + '|' + round));
+    var plan = [];
+    while (plan.length < MATH_TOTAL) {
+      var order = shuffle(types, rand);
+      for (var o = 0; o < order.length && plan.length < MATH_TOTAL; o++) {
+        var type = order[o], initial, move, target;
+        if (type === 'count') {
+          initial = 1 + Math.floor(rand() * range);
+          move = 0;
+          target = initial;
+        } else if (type === 'remove') {
+          initial = 1 + Math.floor(rand() * range);
+          move = 1 + Math.floor(rand() * initial);
+          target = initial - move;
+        } else {
+          initial = Math.floor(rand() * range);
+          if (type === 'complete') {
+            target = initial + 1 + Math.floor(rand() * (range - initial));
+            move = target - initial;
+          } else {
+            move = 1 + Math.floor(rand() * (range - initial));
+            target = initial + move;
+          }
+        }
+        var answer = type === 'complete' ? move : target;
+        var values = [];
+        for (var v = 0; v <= range; v++) { if (v !== answer) values.push(v); }
+        var options = shuffle([answer].concat(shuffle(values, rand).slice(0, 2)), rand);
+        plan.push({ type: type, item: MATH_ITEMS[Math.floor(rand() * MATH_ITEMS.length)], initial: initial, move: move, target: target, answer: answer, options: options });
+      }
+    }
+    return plan;
+  }
+
   /* ---------- ajustes y avance ---------- */
   var settings = { letters: CONS.slice(), mode: 'write', sound: true };
   try {
@@ -551,8 +685,26 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
   var opts = [];
   var missedThis = false, misses = 0, missedSyls = {}, lastPos = -1, lastMiss = '';
   var started = false;
+  var activeGame = 'menu';
   var lockUntil = 0;
   var mood = 'idle';
+  var mathN = 0, mathFt = 0, mathRound = 0, mathI = 0;
+  var mathStarted = false, mathPhase = 'move', mathLocations = [];
+  var mathSpeech = '', mathMissed = false, mathNumMisses = 0, mathWrong = {};
+  try {
+    var mathSaved = JSON.parse(localStorage.getItem(MATH_KEY) || 'null');
+    if (mathSaved && mathSaved.date === date && typeof mathSaved.n === 'number') {
+      mathN = Math.max(0, Math.min(MATH_TOTAL, mathSaved.n));
+      mathFt = Math.max(0, Math.min(mathN, mathSaved.ft || 0));
+      mathRound = mathSaved.round || 0;
+    }
+  } catch (e) {}
+  var mathPlanRange = mathSettings.range;
+  var mathPlan = buildMathPlan(date, mathSettings.range, MATH_TYPES, mathRound);
+  mathI = Math.min(mathN, MATH_TOTAL);
+  function saveMath() {
+    try { localStorage.setItem(MATH_KEY, JSON.stringify({ date: date, n: mathN, ft: mathFt, round: mathRound })); } catch (e) {}
+  }
 
   // Bloquea toques repetidos: el niño no salta pantallas por doble toque.
   function guard(fn) {
@@ -573,8 +725,8 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     '<ellipse cx="70" cy="118" rx="17" ry="17" fill="#E4E8EB"/>' +
     '<ellipse cx="58" cy="132" rx="9.5" ry="6" fill="#F1F3F5" stroke="#C9D0D6" stroke-width="1.2"/>' +
     '<ellipse cx="82" cy="132" rx="9.5" ry="6" fill="#F1F3F5" stroke="#C9D0D6" stroke-width="1.2"/>' +
-    '<path d="M47 97q23 15 46 0l1.5 9q-24.5 16-49 0z" fill="#2B7A9B"/>' +
-    '<circle cx="70" cy="113" r="5.5" fill="#F2A93B" stroke="#C98A1B" stroke-width="1.2"/>' +
+    '<path d="M47 97q23 15 46 0l1.5 9q-24.5 16-49 0z" fill="#0362B5"/>' +
+    '<circle cx="70" cy="113" r="5.5" fill="#F5C05C" stroke="#C98A1B" stroke-width="1.2"/>' +
     '<g class="ear ear-l"><path d="M40 42Q26 38 28 20Q47 21 56 34Z" fill="#4A525A"/></g>' +
     '<g class="ear ear-r"><path d="M100 42Q114 38 112 20Q93 21 84 34Z" fill="#4A525A"/></g>' +
     '<rect x="38" y="30" width="64" height="58" rx="24" fill="#6E7781"/>' +
@@ -588,7 +740,7 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     '<path class="m-idle" d="M70 70v4M62 76q8 6 16 0" fill="none" stroke="#1F252B" stroke-width="2.6" stroke-linecap="round"/>' +
     '<g class="m-happy"><path d="M61 75q9 14 18 0z" fill="#8E2F3C"/><path d="M66 80q4 6 8 0z" fill="#F28B9A"/></g>' +
     '<path class="m-enc" d="M63 78q7-3 14 0" fill="none" stroke="#1F252B" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<g class="waves" fill="none" stroke="#2B7A9B" stroke-width="3.6" stroke-linecap="round"><path d="M111 50q7 8 0 16"/><path d="M118 43q12 15 0 30"/></g>' +
+    '<g class="waves" fill="none" stroke="#0362B5" stroke-width="3.6" stroke-linecap="round"><path d="M111 50q7 8 0 16"/><path d="M118 43q12 15 0 30"/></g>' +
     '</svg>';
 
   function mascots() { return document.querySelectorAll('.mascot'); }
@@ -872,12 +1024,23 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
   }
 
   /* ---------- pantalla ---------- */
+  function progressSegments(count) {
+    var pg = $('prog');
+    if (pg.children.length !== count) {
+      pg.innerHTML = '';
+      for (var k = 0; k < count; k++) { pg.insertAdjacentHTML('beforeend', '<i class="seg"></i>'); }
+    }
+    pg.style.gridTemplateColumns = 'repeat(' + count + ', 1fr)';
+  }
   function buildStatic() {
-    var pg = $('prog'); pg.innerHTML = '';
-    for (var k = 0; k < TOTAL; k++) { pg.insertAdjacentHTML('beforeend', '<i class="seg"></i>'); }
+    progressSegments(TOTAL);
     var st = $('stars'); st.innerHTML = '';
     for (var q = 0; q < TOTAL; q++) {
       st.insertAdjacentHTML('beforeend', STAR.replace('<svg', '<svg class="es" style="animation-delay:' + (q * 55) + 'ms"'));
+    }
+    var ms = $('mathStars'); ms.innerHTML = '';
+    for (var mq = 0; mq < MATH_TOTAL; mq++) {
+      ms.insertAdjacentHTML('beforeend', STAR.replace('<svg', '<svg class="es" style="animation-delay:' + (mq * 55) + 'ms"'));
     }
     Array.prototype.forEach.call(mascots(), function (m) { m.innerHTML = MASCOT; });
     var lt = $('letters'); lt.innerHTML = '';
@@ -898,6 +1061,9 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     Array.prototype.forEach.call($('letters').querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', settings.letters.indexOf(b.getAttribute('data-c')) >= 0 ? 'true' : 'false');
     });
+    Array.prototype.forEach.call($('mathRangeSeg').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-range')) === mathSettings.range ? 'true' : 'false');
+    });
   }
   function syncSound() {
     var b = $('snd');
@@ -912,15 +1078,49 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
   }
   function show(id, on) { $(id).hidden = !on; }
 
+  function showGame(game) {
+    activeGame = game;
+    if (game !== 'syllables') {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      setSpeaking(false);
+    }
+    render();
+    if (game === 'syllables') size();
+    window.scrollTo(0, 0);
+  }
+
   function render() {
     var over = n >= TOTAL && i >= TOTAL;
-    $('start').hidden = started || over;
-    $('play').hidden = over || !started;
-    $('end').hidden = !over;
+    var inSyllables = activeGame === 'syllables';
+    var inMath = activeGame === 'math';
+    var title = inMath ? 'Números' : (inSyllables ? 'Práctica de sílabas' : 'Elige un juego');
+    $('title').textContent = title;
+    document.title = title;
+    show('menu', activeGame === 'menu');
+    show('math', inMath);
+    show('gameNav', activeGame !== 'menu');
+    show('chip', inSyllables || inMath);
+    show('prog', inSyllables || inMath);
+    $('start').hidden = !inSyllables || started || over;
+    $('play').hidden = !inSyllables || over || !started;
+    $('end').hidden = !inSyllables || !over;
+    if (inMath) {
+      progressSegments(MATH_TOTAL);
+      var mathOver = mathN >= MATH_TOTAL && mathI >= MATH_TOTAL;
+      var mathSegs = $('prog').children;
+      for (var mk = 0; mk < MATH_TOTAL; mk++) { mathSegs[mk].className = 'seg' + (mk < mathN ? ' done' : (mk === mathI && !mathOver ? ' now' : '')); }
+      $('prog').setAttribute('aria-valuemax', String(MATH_TOTAL));
+      $('prog').setAttribute('aria-valuenow', String(mathN));
+      $('counter').textContent = mathOver ? '10 de 10' : (mathI + 1) + ' de 10';
+      renderMath();
+      return;
+    }
+    progressSegments(TOTAL);
     var segs = $('prog').children;
     for (var k = 0; k < TOTAL; k++) {
       segs[k].className = 'seg' + (k < n ? ' done' : (k === i && !over ? ' now' : ''));
     }
+    $('prog').setAttribute('aria-valuemax', String(TOTAL));
     $('prog').setAttribute('aria-valuenow', String(n));
     $('startNote').textContent = n > 0 ? 'Ya ganaste ' + n + ' de 20 estrellas hoy.' : 'Hoy puedes ganar 20 estrellas.';
     $('go').querySelector('span').textContent = n > 0 ? '¡Seguir!' : '¡Empezar!';
@@ -984,8 +1184,10 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     opts = (settings.mode === 'pick' && i < TOTAL) ? buildOptions(plan[i]) : [];
     setMsg('');
     setMood('idle');
-    render();
-    if (started && i < TOTAL) speakPrompt();
+    if (activeGame === 'syllables') {
+      render();
+      if (started && i < TOTAL) speakPrompt();
+    }
   }
 
   function speakPrompt() { say([{ t: '¿Con qué sílaba comienza?', r: 0.85 }]); }
@@ -1064,6 +1266,108 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     speakAll();
   }
 
+  /* ---------- números ---------- */
+  function mathNoun(ex, amount) { return amount === 1 ? ex.item.one : ex.item.many; }
+  function mathMovePrompt(ex) {
+    var question = '¿' + ex.item.article;
+    if (ex.type === 'add') {
+      var start = ex.initial === 0 ? 'El canasto está vacío.' : 'Hay ' + ex.initial + ' ' + mathNoun(ex, ex.initial) + ' en el canasto.';
+      return start + ' Agrega ' + ex.move + ' ' + mathNoun(ex, ex.move) + ' al canasto.';
+    }
+    if (ex.type === 'remove') return 'Hay ' + ex.initial + ' ' + mathNoun(ex, ex.initial) + ' en el canasto. Saca ' + ex.move + ' ' + mathNoun(ex, ex.move) + '.';
+    var have = ex.initial === 0 ? 'No tengo ' + ex.item.many : 'Tengo ' + ex.initial + ' ' + mathNoun(ex, ex.initial);
+    var ending = ex.target === 1 ? 'para que sea 1' : 'para que sean ' + ex.target;
+    return have + '. ' + question + ' necesito ' + ending + '?';
+  }
+  function mathNumberPrompt(ex) {
+    if (ex.type === 'count') return '¿' + ex.item.article + ' ' + ex.item.many + ' hay en el canasto?';
+    if (ex.type === 'add') return '¿' + ex.item.article + ' ' + ex.item.many + ' hay ahora?';
+    if (ex.type === 'remove') return '¿' + ex.item.article + ' ' + ex.item.many + ' quedan?';
+    return '¿' + ex.item.article + ' agregaste?';
+  }
+  function mathSetMsg(text, kind) {
+    $('mathMsg').textContent = text || '';
+    $('mathMsg').className = 'msg' + (kind ? ' ' + kind : '');
+  }
+  function mathSpeak() { say([{ t: mathSpeech, r: 0.85 }]); }
+  function drawMathObjects() {
+    var pile = $('mathPileItems'), basket = $('mathBasketItems'), ex = mathPlan[mathI];
+    pile.innerHTML = ''; basket.innerHTML = '';
+    mathLocations.forEach(function (location, id) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'math-object'; b.textContent = ex.item.emoji;
+      b.setAttribute('data-id', String(id));
+      var movable = mathPhase === 'move';
+      b.setAttribute('aria-label', ex.item.one + (movable ? ', toca para mover este objeto o arrástralo' : ''));
+      b.disabled = !movable;
+      (location === 'basket' ? basket : pile).appendChild(b);
+    });
+    $('mathScene').classList.toggle('compact', mathLocations.length > 5);
+  }
+  function renderMathOptions() {
+    var box = $('mathOptions'), ex = mathPlan[mathI]; box.innerHTML = '';
+    ex.options.forEach(function (value) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = String(value); b.setAttribute('data-number', String(value));
+      if (mathPhase === 'done') { b.disabled = true; b.classList.add(value === ex.answer ? 'ok' : 'dim'); }
+      else if (mathWrong[value]) { b.disabled = true; b.classList.add('miss', 'dim'); }
+      else if (mathNumMisses >= 2 && value === ex.answer) { b.classList.add('hint'); }
+      box.appendChild(b);
+    });
+  }
+  function renderMath() {
+    var over = mathN >= MATH_TOTAL && mathI >= MATH_TOTAL;
+    show('mathHome', !mathStarted && !over); show('mathPlay', mathStarted && !over); show('mathEnd', over);
+    $('mathStartNote').textContent = mathN ? 'Ya ganaste ' + mathN + ' de 10 estrellas hoy.' : 'Hoy puedes ganar 10 estrellas.';
+    $('mathGo').querySelector('span').textContent = mathN ? '¡Seguir!' : '¡Empezar!';
+    if (over) {
+      $('mathFtN').textContent = String(mathFt); $('mathRtN').textContent = String(MATH_TOTAL - mathFt); setMood('happy'); return;
+    }
+    if (!mathStarted) return;
+    $('mathPrompt').textContent = mathSpeech;
+    show('mathDone', mathPhase === 'move'); show('mathOptions', mathPhase === 'number' || mathPhase === 'done'); show('mathNext', mathPhase === 'done');
+    $('mathNextTxt').textContent = mathI === MATH_TOTAL - 1 ? 'Terminar' : 'Siguiente';
+    if (mathPhase === 'number' || mathPhase === 'done') renderMathOptions();
+  }
+  function startMathExercise() {
+    if (mathPlanRange !== mathSettings.range) {
+      mathPlan = buildMathPlan(date, mathSettings.range, MATH_TYPES, mathRound);
+      mathPlanRange = mathSettings.range;
+    }
+    mathMissed = false; mathNumMisses = 0; mathWrong = {}; mathSetMsg(''); setMood('idle');
+    if (mathI < MATH_TOTAL) {
+      var ex = mathPlan[mathI], counting = ex.type === 'count';
+      mathPhase = counting ? 'number' : 'move'; mathLocations = [];
+      for (var k = 0; k < (counting ? ex.initial : mathSettings.range); k++) { mathLocations.push(k < ex.initial ? 'basket' : 'pile'); }
+      mathSpeech = counting ? mathNumberPrompt(ex) : mathMovePrompt(ex); drawMathObjects();
+    }
+    render();
+    if (mathStarted && mathI < MATH_TOTAL) mathSpeak();
+  }
+  function moveMathObject(id, location) {
+    if (mathPhase !== 'move' || mathLocations[id] === location) return;
+    mathLocations[id] = location; mathSetMsg(''); drawMathObjects();
+  }
+  function checkMathMovement() {
+    var ex = mathPlan[mathI];
+    var count = mathLocations.filter(function (x) { return x === 'basket'; }).length;
+    if (count !== ex.target) {
+      mathMissed = true; setMood('encourage');
+      var feedback = 'Casi. Revisa cuántos objetos moviste y prueba otra vez.';
+      mathSetMsg(feedback, 'help'); say([{ t: feedback, r: 0.85 }]); return;
+    }
+    mathPhase = 'number'; mathSpeech = mathNumberPrompt(ex); mathSetMsg(''); setMood('idle'); drawMathObjects(); renderMath(); mathSpeak();
+  }
+  function mathSuccess() {
+    if (mathPhase === 'done') return;
+    mathPhase = 'done'; lockUntil = Date.now() + LOCK_MS; mathN = Math.max(mathN, mathI + 1);
+    if (!mathMissed) mathFt = Math.min(mathN, mathFt + 1);
+    saveMath(); mathSpeech = PRAISE[mathI % PRAISE.length]; mathSetMsg(mathSpeech, 'ok'); setMood('happy'); renderMath();
+    var seg = $('prog').children[mathN - 1]; if (seg) seg.className = 'seg done new';
+    $('chip').classList.remove('pop'); void $('chip').offsetWidth; $('chip').classList.add('pop');
+    chime(); burst(); mathSpeak();
+  }
+
   /* ---------- eventos ---------- */
   $('hear').addEventListener('click', function () {
     if (phase === 'write' || phase === 'pick') { speakName(); } else { speakAll(); }
@@ -1100,6 +1404,9 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     render();
   });
   $('next').addEventListener('click', guard(goNext));
+  $('chooseSyllables').addEventListener('click', function () { showGame('syllables'); });
+  $('chooseMath').addEventListener('click', function () { showGame('math'); });
+  $('backMenu').addEventListener('click', function () { showGame('menu'); });
   $('go').addEventListener('click', function () {
     started = true;
     render();
@@ -1136,6 +1443,69 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     plan = buildPlan(date, settings.letters, round);
     i = Math.min(n, TOTAL);
     startExercise(); size();
+  });
+
+  $('mathGo').addEventListener('click', function () { mathStarted = true; startMathExercise(); });
+  $('mathRangeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    mathSettings.range = Number(b.getAttribute('data-range'));
+    saveMathSettings(); syncSettingsUI();
+  });
+  $('mathPup').addEventListener('click', mathSpeak);
+  $('mathHear').addEventListener('click', mathSpeak);
+  $('mathDone').addEventListener('click', guard(checkMathMovement));
+  $('mathNext').addEventListener('click', guard(function () {
+    mathI += 1; startMathExercise(); if (mathI < MATH_TOTAL) wag(); window.scrollTo(0, 0);
+  }));
+  $('mathAgain').addEventListener('click', function () {
+    mathN = 0; mathFt = 0; mathI = 0; mathRound += 1; mathStarted = true; saveMath();
+    mathPlan = buildMathPlan(date, mathSettings.range, MATH_TYPES, mathRound); mathPlanRange = mathSettings.range; startMathExercise();
+  });
+  $('mathOptions').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.opt') : null;
+    if (!b || mathPhase !== 'number') return;
+    var value = Number(b.getAttribute('data-number')), ex = mathPlan[mathI];
+    if (value === ex.answer) { mathSuccess(); return; }
+    mathMissed = true; mathNumMisses += 1; mathWrong[value] = true; setMood('encourage');
+    mathSetMsg('Casi. Prueba con otro número.', 'help'); renderMathOptions(); say([{ t: 'Casi. Prueba con otro número.', r: 0.85 }]);
+  });
+
+  var mathDrag = null, mathSuppressClick = false;
+  $('mathScene').addEventListener('pointerdown', function (e) {
+    var b = e.target.closest ? e.target.closest('.math-object') : null;
+    if (!b || mathPhase !== 'move' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    mathDrag = { el: b, id: Number(b.getAttribute('data-id')), x: e.clientX, y: e.clientY, moved: false };
+    try { b.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  $('mathScene').addEventListener('pointermove', function (e) {
+    if (!mathDrag) return;
+    var dx = e.clientX - mathDrag.x, dy = e.clientY - mathDrag.y;
+    if (!mathDrag.moved && Math.sqrt(dx * dx + dy * dy) < 8) return;
+    e.preventDefault(); mathDrag.moved = true; mathDrag.el.style.zIndex = '3';
+    mathDrag.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  });
+  $('mathScene').addEventListener('pointerup', function (e) {
+    if (!mathDrag) return;
+    var d = mathDrag; mathDrag = null;
+    if (!d.moved) return;
+    e.preventDefault(); mathSuppressClick = true; setTimeout(function () { mathSuppressClick = false; }, 0);
+    d.el.style.transform = ''; d.el.style.zIndex = ''; d.el.style.pointerEvents = 'none';
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    d.el.style.pointerEvents = '';
+    var area = under && under.closest ? under.closest('#mathBasket, #mathPile') : null;
+    if (area) moveMathObject(d.id, area.id === 'mathBasket' ? 'basket' : 'pile');
+  });
+  $('mathScene').addEventListener('pointercancel', function () {
+    if (!mathDrag) return;
+    mathDrag.el.style.transform = ''; mathDrag.el.style.zIndex = ''; mathDrag = null;
+  });
+  $('mathScene').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.math-object') : null;
+    if (!b || mathPhase !== 'move') return;
+    if (mathSuppressClick) { mathSuppressClick = false; return; }
+    var id = Number(b.getAttribute('data-id'));
+    moveMathObject(id, mathLocations[id] === 'basket' ? 'pile' : 'basket');
   });
 
   /* ---------- acceso del adulto: mantener presionado ---------- */
