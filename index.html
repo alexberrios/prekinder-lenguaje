@@ -1184,8 +1184,10 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     opts = (settings.mode === 'pick' && i < TOTAL) ? buildOptions(plan[i]) : [];
     setMsg('');
     setMood('idle');
-    render();
-    if (started && i < TOTAL) speakPrompt();
+    if (activeGame === 'syllables') {
+      render();
+      if (started && i < TOTAL) speakPrompt();
+    }
   }
 
   function speakPrompt() { say([{ t: '¿Con qué sílaba comienza?', r: 0.85 }]); }
@@ -1351,8 +1353,8 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     var count = mathLocations.filter(function (x) { return x === 'basket'; }).length;
     if (count !== ex.target) {
       mathMissed = true; setMood('encourage');
-      mathSpeech = 'Casi. Revisa cuántos objetos moviste y prueba otra vez.';
-      mathSetMsg('Todavía no. Puedes corregirlo.', 'help'); renderMath(); mathSpeak(); return;
+      var feedback = 'Casi. Revisa cuántos objetos moviste y prueba otra vez.';
+      mathSetMsg(feedback, 'help'); say([{ t: feedback, r: 0.85 }]); return;
     }
     mathPhase = 'number'; mathSpeech = mathNumberPrompt(ex); mathSetMsg(''); setMood('idle'); drawMathObjects(); renderMath(); mathSpeak();
   }

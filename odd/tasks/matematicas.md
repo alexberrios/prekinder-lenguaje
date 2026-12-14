@@ -22,9 +22,9 @@ Rama: `feature/matematicas`. Idioma de UI, comentarios y commits: español neutr
 
 | ID | Specs | Route | Estado | Commit |
 |----|-------|-------|--------|--------|
-| T1 | S5, S6 | gentle-ai-worker | pendiente | — |
-| T2 | S1, S3 (Agregar, Quitar, Completar), S4 | gentle-ai-worker | pendiente | — |
-| T3 | S2, S3 (Contar), S1, S6 | gentle-ai-worker | pendiente | — |
+| T1 | S5, S6 | gentle-ai-worker | hecho | 6595ad8 |
+| T2 | S1, S3 (Agregar, Quitar, Completar), S4 | gentle-ai-worker | hecho | 9eacc39 |
+| T3 | S2, S3 (Contar), S1, S6 | gentle-ai-worker | hecho | 33e74ba + corrección (commit siguiente) |
 
 - **T1** Menú inicial con el perrito ("¿Qué quieres jugar?") y dos botones grandes: Sílabas / Números. Sílabas entra al flujo actual sin cambios de comportamiento. Números entra a una pantalla vacía/placeholder de matemáticas. Debe existir una forma visible de volver al menú desde cada juego. El título del header refleja el juego activo.
 - **T2** Juego de Números: plan diario, pantalla con objetos emoji (manzanas, huevos, etc.) y un canasto; arrastrar con dedo/mouse (pointer events) dentro y fuera del canasto; los tipos Agregar, Quitar y Completar hasta N; luego elegir el número; voz, estrellas, confeti, progreso guardado separado del de sílabas; pantalla final.
@@ -40,4 +40,6 @@ Rama: `feature/matematicas`. Idioma de UI, comentarios y commits: español neutr
   - Completar: "Tengo 3 huevos. ¿Cuántos necesito para que sean 5?" → agrega hasta que el canasto tenga 5 → "¿Cuántos agregaste?" → elige 2.
   - Contar: objetos ya en el canasto, sin mover → "¿Cuántas hay?" → elige.
   - La fase de elegir número aparece cuando la cantidad movida es correcta (botón Listo para confirmar el movimiento; si no es correcta, el perrito lo dice con cariño y deja corregir). Las opciones numéricas son botones grandes (cifra), al menos 3 opciones, dentro del rango. Error en el número: la opción se apaga y puede reintentar (como el modo Elegir de sílabas).
+- **L6** (verificador independiente, Risk ítems 3 y 6): S1–S6 pasan. Defectos corregidos: (1) el panel del adulto hablaba el prompt de sílabas fuera de ese juego; (2) tras un movimiento incorrecto se perdía la instrucción original. Observación abierta (no pedida): los controles de sílabas siguen visibles en el panel durante Números.
+- **L5** (coordinador): corte de slice de revisión tras 9eacc39 (~457 líneas desde main: T1+T2). T3 forma el siguiente slice.
 - **L4** (coordinador): sin infraestructura de pruebas en el repo; verificación funcional con el navegador integrado (`gentle-browser`) sobre `index.html` vía file://. No se agregan dependencias.
