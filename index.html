@@ -13,51 +13,51 @@
 [hidden] { display: none !important; }
 :root {
   color-scheme: light;
-  --bg-main: #FAF7F0;
+  --bg-main: #FFF6E6;
   --bg-card: #FFFFFF;
-  --border-soft: #E5DFD3;
-  --text-main: #2B303A;
-  --text-muted: #5E6573;
-  --primary: #2B7A9B;
+  --border-soft: #EEDFC4;
+  --text-main: #242242;
+  --text-muted: #5A5878;
+  --primary: #0362B5;
   --on-primary: #FFFFFF;
-  --primary-ink: #2B7A9B;
-  --primary-soft: #E3EFF4;
-  --accent-audio: #F2A93B;
-  --on-accent: #2B303A;
+  --primary-ink: #0362B5;
+  --primary-soft: #E1EEFA;
+  --accent-audio: #F5C05C;
+  --on-accent: #242242;
   --star-edge: #C98A1B;
-  --success: #3D9970;
+  --success: #278157;
   --on-success: #FFFFFF;
-  --success-soft: #E2F1EA;
-  --success-ink: #256B4A;
-  --retry: #D96B52;
+  --success-soft: #E0F2E9;
+  --success-ink: #1F6B49;
+  --retry: #BF4762;
   --on-retry: #FFFFFF;
-  --retry-soft: #FBE8E3;
-  --retry-ink: #A8452F;
-  --guide-gray: #A0AAB2;
-  --pen: #2B7A9B;
-  --pic-bg: #FFF4DD;
-  --rule: rgba(43, 122, 155, .08);
-  --shadow: 0 3px 0 rgba(43, 48, 58, .14), 0 7px 14px rgba(43, 48, 58, .10);
+  --retry-soft: #FBE6EB;
+  --retry-ink: #A23A53;
+  --guide-gray: #A3A6B8;
+  --pen: #0362B5;
+  --pic-bg: #FAE9C8;
+  --rule: rgba(3, 98, 181, .08);
+  --shadow: 0 3px 0 rgba(36, 34, 66, .14), 0 7px 14px rgba(36, 34, 66, .10);
   --f-letters: 'Andika', 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
   --f-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-main: #1F2228; --bg-card: #2B2F37; --border-soft: #3E434D; --text-main: #F3EFE6; --text-muted: #B7BCC7;
-    --primary-ink: #8CCBE2; --primary-soft: #24414C;
+    --bg-main: #1B1D2E; --bg-card: #262940; --border-soft: #3A3E5A; --text-main: #FFF6E6; --text-muted: #B9BBD0;
+    --primary-ink: #8FC3F2; --primary-soft: #1E3550;
     --success: #5CC49A; --on-success: #12291F; --success-soft: #1E3A2E; --success-ink: #8EDDBA;
-    --retry: #E8836C; --on-retry: #2B1410; --retry-soft: #43251F; --retry-ink: #F2A593;
-    --guide-gray: #6F7886; --pen: #8CCBE2; --pic-bg: #3A352B; --rule: rgba(140, 203, 226, .07);
+    --retry: #F08AA0; --on-retry: #2E0F18; --retry-soft: #452231; --retry-ink: #F5A9BA;
+    --guide-gray: #6F7490; --pen: #8FC3F2; --pic-bg: #3A3326; --rule: rgba(143, 195, 242, .07);
     --shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 7px 14px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg-main: #1F2228; --bg-card: #2B2F37; --border-soft: #3E434D; --text-main: #F3EFE6; --text-muted: #B7BCC7;
-  --primary-ink: #8CCBE2; --primary-soft: #24414C;
+  --bg-main: #1B1D2E; --bg-card: #262940; --border-soft: #3A3E5A; --text-main: #FFF6E6; --text-muted: #B9BBD0;
+  --primary-ink: #8FC3F2; --primary-soft: #1E3550;
   --success: #5CC49A; --on-success: #12291F; --success-soft: #1E3A2E; --success-ink: #8EDDBA;
-  --retry: #E8836C; --on-retry: #2B1410; --retry-soft: #43251F; --retry-ink: #F2A593;
-  --guide-gray: #6F7886; --pen: #8CCBE2; --pic-bg: #3A352B; --rule: rgba(140, 203, 226, .07);
+  --retry: #F08AA0; --on-retry: #2E0F18; --retry-soft: #452231; --retry-ink: #F5A9BA;
+  --guide-gray: #6F7490; --pen: #8FC3F2; --pic-bg: #3A3326; --rule: rgba(143, 195, 242, .07);
   --shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 7px 14px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -137,7 +137,7 @@ h1 { margin: 0; font-weight: 900; font-size: 24px; line-height: 1.1; letter-spac
 }
 .hear svg { width: 34px; height: 34px; }
 .hear:active { transform: scale(.94); }
-.hear.speaking { box-shadow: var(--shadow), 0 0 0 6px rgba(242, 169, 59, .38); }
+.hear.speaking { box-shadow: var(--shadow), 0 0 0 6px rgba(245, 192, 92, .38); }
 
 /* Schnauzer y globo */
 .coach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
@@ -573,8 +573,8 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     '<ellipse cx="70" cy="118" rx="17" ry="17" fill="#E4E8EB"/>' +
     '<ellipse cx="58" cy="132" rx="9.5" ry="6" fill="#F1F3F5" stroke="#C9D0D6" stroke-width="1.2"/>' +
     '<ellipse cx="82" cy="132" rx="9.5" ry="6" fill="#F1F3F5" stroke="#C9D0D6" stroke-width="1.2"/>' +
-    '<path d="M47 97q23 15 46 0l1.5 9q-24.5 16-49 0z" fill="#2B7A9B"/>' +
-    '<circle cx="70" cy="113" r="5.5" fill="#F2A93B" stroke="#C98A1B" stroke-width="1.2"/>' +
+    '<path d="M47 97q23 15 46 0l1.5 9q-24.5 16-49 0z" fill="#0362B5"/>' +
+    '<circle cx="70" cy="113" r="5.5" fill="#F5C05C" stroke="#C98A1B" stroke-width="1.2"/>' +
     '<g class="ear ear-l"><path d="M40 42Q26 38 28 20Q47 21 56 34Z" fill="#4A525A"/></g>' +
     '<g class="ear ear-r"><path d="M100 42Q114 38 112 20Q93 21 84 34Z" fill="#4A525A"/></g>' +
     '<rect x="38" y="30" width="64" height="58" rx="24" fill="#6E7781"/>' +
@@ -588,7 +588,7 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     '<path class="m-idle" d="M70 70v4M62 76q8 6 16 0" fill="none" stroke="#1F252B" stroke-width="2.6" stroke-linecap="round"/>' +
     '<g class="m-happy"><path d="M61 75q9 14 18 0z" fill="#8E2F3C"/><path d="M66 80q4 6 8 0z" fill="#F28B9A"/></g>' +
     '<path class="m-enc" d="M63 78q7-3 14 0" fill="none" stroke="#1F252B" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<g class="waves" fill="none" stroke="#2B7A9B" stroke-width="3.6" stroke-linecap="round"><path d="M111 50q7 8 0 16"/><path d="M118 43q12 15 0 30"/></g>' +
+    '<g class="waves" fill="none" stroke="#0362B5" stroke-width="3.6" stroke-linecap="round"><path d="M111 50q7 8 0 16"/><path d="M118 43q12 15 0 30"/></g>' +
     '</svg>';
 
   function mascots() { return document.querySelectorAll('.mascot'); }
