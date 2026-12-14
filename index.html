@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Práctica de sílabas</title>
+<title>Elige un juego</title>
 <meta name="claude:search" content="Juego de práctica de sílabas para niños de preescolar. Se muestra un dibujo grande y el niño elige o escribe con el dedo la sílaba con la que comienza su nombre, con las consonantes M, P, L, S, T, N y D. Un perrito schnauzer animado lee el nombre del dibujo y reacciona a cada respuesta. Hay 20 ejercicios al día, una barra de progreso y un resumen final. Tiene aspecto de cuaderno cálido, con fondo crema, tarjetas blancas y botones grandes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -290,10 +290,10 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
 <main class="app">
   <header class="top">
     <div class="ttl">
-      <h1>Práctica de sílabas</h1>
+      <h1 id="title">Elige un juego</h1>
       <p class="hello" id="date"></p>
     </div>
-    <div class="chip" id="chip">
+    <div class="chip" id="chip" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
       <span id="counter" aria-live="polite">1 de 20</span>
     </div>
@@ -302,7 +302,27 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
     </button>
   </header>
-  <div class="bar" id="prog" role="progressbar" aria-label="Progreso del día" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"></div>
+  <div class="bar" id="prog" role="progressbar" aria-label="Progreso del día" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" hidden></div>
+
+  <div id="gameNav" hidden>
+    <button class="btn" id="backMenu" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>Volver al menú</span>
+    </button>
+  </div>
+
+  <section id="menu" class="panel">
+    <div class="mascot idle"></div>
+    <h2>¿Qué quieres jugar?</h2>
+    <button class="btn primary" id="chooseSyllables" type="button">
+      <span aria-hidden="true">🔤</span>
+      <span>Sílabas</span>
+    </button>
+    <button class="btn primary" id="chooseMath" type="button">
+      <span aria-hidden="true">🔢</span>
+      <span>Números</span>
+    </button>
+  </section>
 
   <section id="start" class="panel" hidden>
     <div class="mascot idle"></div>
@@ -382,6 +402,14 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     </div>
     <p>Mañana habrá ejercicios nuevos.</p>
     <button class="btn" id="again" type="button"><span>Practicar otra vez hoy</span></button>
+  </section>
+
+  <section id="math" class="stack" hidden>
+    <div class="panel" id="mathHome">
+      <div class="mascot idle"></div>
+      <h2>Números</h2>
+      <p>Muy pronto: juegos con números</p>
+    </div>
   </section>
 
   <section class="gate-wrap">
@@ -551,6 +579,7 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
   var opts = [];
   var missedThis = false, misses = 0, missedSyls = {}, lastPos = -1, lastMiss = '';
   var started = false;
+  var activeGame = 'menu';
   var lockUntil = 0;
   var mood = 'idle';
 
@@ -912,11 +941,31 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
   }
   function show(id, on) { $(id).hidden = !on; }
 
+  function showGame(game) {
+    activeGame = game;
+    if (game !== 'syllables') {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      setSpeaking(false);
+    }
+    render();
+    if (game === 'syllables') size();
+    window.scrollTo(0, 0);
+  }
+
   function render() {
     var over = n >= TOTAL && i >= TOTAL;
-    $('start').hidden = started || over;
-    $('play').hidden = over || !started;
-    $('end').hidden = !over;
+    var inSyllables = activeGame === 'syllables';
+    var title = activeGame === 'math' ? 'Números' : (inSyllables ? 'Práctica de sílabas' : 'Elige un juego');
+    $('title').textContent = title;
+    document.title = title;
+    show('menu', activeGame === 'menu');
+    show('math', activeGame === 'math');
+    show('gameNav', activeGame !== 'menu');
+    show('chip', inSyllables);
+    show('prog', inSyllables);
+    $('start').hidden = !inSyllables || started || over;
+    $('play').hidden = !inSyllables || over || !started;
+    $('end').hidden = !inSyllables || !over;
     var segs = $('prog').children;
     for (var k = 0; k < TOTAL; k++) {
       segs[k].className = 'seg' + (k < n ? ' done' : (k === i && !over ? ' now' : ''));
@@ -1100,6 +1149,9 @@ button.mascot { border: 0; background: none; padding: 0; cursor: pointer; border
     render();
   });
   $('next').addEventListener('click', guard(goNext));
+  $('chooseSyllables').addEventListener('click', function () { showGame('syllables'); });
+  $('chooseMath').addEventListener('click', function () { showGame('math'); });
+  $('backMenu').addEventListener('click', function () { showGame('menu'); });
   $('go').addEventListener('click', function () {
     started = true;
     render();
